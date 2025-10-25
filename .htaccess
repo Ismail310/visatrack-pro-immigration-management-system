@@ -1,0 +1,52 @@
+# =====================================================
+# HOSTINGER OPTIMIZATION FOR IMMIGRATION SYSTEM
+# =====================================================
+
+# Increase PHP execution time
+php_value max_execution_time 300
+php_value max_input_time 300
+
+# Increase memory limit
+php_value memory_limit 256M
+
+# Increase upload limits
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+
+# Enable error logging (disable after debugging)
+php_flag display_errors Off
+php_flag log_errors On
+
+# Disable magic quotes (if server has old PHP)
+php_flag magic_quotes_gpc Off
+
+# Force UTF-8 encoding
+AddDefaultCharset UTF-8
+
+# Enable compression for faster page loads
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Browser caching for static files
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Protect config files
+<FilesMatch "^(config\.php|database\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

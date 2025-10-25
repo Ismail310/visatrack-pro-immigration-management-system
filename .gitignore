@@ -1,0 +1,75 @@
+# Configuration Files (contains sensitive credentials)
+config/database.php
+config/config.php
+
+# Environment Files
+.env
+.env.local
+.env.production
+
+# Upload Directories (user-generated content)
+assets/images/uploads/clients/*
+assets/images/uploads/documents/*
+assets/images/uploads/family_documents/*
+!assets/images/uploads/clients/.gitkeep
+!assets/images/uploads/documents/.gitkeep
+!assets/images/uploads/family_documents/.gitkeep
+
+# Logs
+*.log
+error_log
+debug.log
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE Files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Backup Files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Temporary Files
+tmp/
+temp/
+cache/
+
+# Database Dumps (except template files)
+*.sql.gz
+*.sql.zip
+backup_*.sql
+dump_*.sql
+
+# Keep template SQL files
+!sql/database.sql
+!sql/immigration_system.sql
+!sql/UPLOAD_TO_HOSTINGER.sql
+
+# PHP
+vendor/
+composer.phar
+composer.lock
+
+# Session Files
+sessions/
+*.sess
+
+# Documentation Build Files
+docs/_build/
+site/
